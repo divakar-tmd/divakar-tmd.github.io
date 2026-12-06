@@ -122,6 +122,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--color-surface-primary);
+  color: var(--color-content-primary);
   width: 100%;
 }
 
