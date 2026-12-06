@@ -29,7 +29,7 @@
   height: 100%;
   display: block;
   z-index: 0;
-  color: var(--color-content-primary);
+  color: var(--color-content-primary, #FEFEFE);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;

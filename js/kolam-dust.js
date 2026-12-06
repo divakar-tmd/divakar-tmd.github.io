@@ -129,6 +129,7 @@
 
       // Color lookup table (populated from CSS --color-content-primary)
       this.rgb = { r: 254, g: 254, b: 254 };
+      this.colorResolved = false;
       this.alphaStyles = new Array(ALPHA_BUCKETS);
       this.buckets = Array.from({ length: ALPHA_BUCKETS }, () => []);
 
@@ -172,14 +173,24 @@
     /**
      * Reads computed `color` (bound to var(--color-content-primary) in CSS)
      * and pre-builds alpha fillStyle strings to avoid per-frame allocations.
+     * Guards against reading the UA default black before stylesheets finish applying.
      */
     resolveTokenColor() {
-      const computed = window.getComputedStyle(this.canvas).color;
-      const match = computed && computed.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      const computed = window.getComputedStyle(this.canvas);
+      const colorStr = computed.color;
+      const tokenReady = computed.getPropertyValue('--color-content-primary').trim() !== '';
+      const stylesReady = computed.pointerEvents === 'none' && tokenReady;
+      const match = colorStr && colorStr.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+
       if (match) {
-        this.rgb.r = Number(match[1]);
-        this.rgb.g = Number(match[2]);
-        this.rgb.b = Number(match[3]);
+        const r = Number(match[1]);
+        const g = Number(match[2]);
+        const b = Number(match[3]);
+        if (stylesReady || r !== 0 || g !== 0 || b !== 0) {
+          this.rgb.r = r;
+          this.rgb.g = g;
+          this.rgb.b = b;
+        }
       }
 
       const { r, g, b } = this.rgb;
@@ -187,6 +198,7 @@
         const alpha = ((i + 1) / ALPHA_BUCKETS) * 0.64;
         this.alphaStyles[i] = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
       }
+      this.colorResolved = stylesReady;
     }
 
     /**
@@ -587,6 +599,25 @@
         }
       });
 
+      const syncResolvedState = () => {
+        const prevR = this.rgb.r;
+        const prevG = this.rgb.g;
+        const prevB = this.rgb.b;
+        this.resolveTokenColor();
+        this.resize(false);
+        if (
+          this.prefersReducedMotion &&
+          (prevR !== this.rgb.r || prevG !== this.rgb.g || prevB !== this.rgb.b)
+        ) {
+          this.renderFrame(0);
+        }
+      };
+
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', syncResolvedState, { once: true, passive: true });
+      }
+      window.addEventListener('pageshow', syncResolvedState, { passive: true });
+
       const onMotionChange = (e) => {
         this.prefersReducedMotion = e.matches;
         if (this.prefersReducedMotion) {
@@ -642,6 +673,9 @@
     }
 
     renderFrame(dt) {
+      if (!this.colorResolved) {
+        this.resolveTokenColor();
+      }
       const ctx = this.ctx;
       const w = this.width;
       const h = this.height;
