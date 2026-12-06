@@ -4,7 +4,7 @@
  * Layout: Vertical, Centered, Gap 8px
  * Padding: 20px top, 0 bottom
  * Border-top: 1px solid Lines-primary
- * Children: Text (heading-vsmall), Text (label-small)
+ * Children: Text (paragraph-xsmall), Text (label-small)
  */
 
 .footer {
@@ -19,7 +19,7 @@
 
 /* Footer text */
 .footer__heading {
-  /* Uses .heading-vsmall from style.css */
+  /* Uses .paragraph-xsmall from style.css */
   color: var(--color-content-secondary);
   text-align: center;
   margin: 0;

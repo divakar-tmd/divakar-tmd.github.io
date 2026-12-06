@@ -8,11 +8,13 @@
  *
  * Step 1 — Variants:
  *   Hierarchy: Primary (default), Secondary, Tertiary
+ *   Size     : Small (default), Medium
  *   States   : Default, Hover, Pressed
  *   Boolean  : Show Icon R (default: true)
  *
  * Step 2 — Component Properties:
  *   Hierarchy      (VARIANT) default: "Primary" (Primary | Secondary | Tertiary)
+ *   Size           (VARIANT) default: "Small" (Small | Medium)
  *   Text 1         (TEXT)    default: "Text Link"
  *   Show Icon R    (BOOLEAN) default: true
  *   States         (VARIANT) default: "Default"
@@ -29,33 +31,37 @@
  * Step 4 — Text Child:
  *   fontFamily   : Inter
  *   fontWeight   : Regular (400)
- *   fontSize     : 16px
+ *   fontSize     : 16px (Small) / 21px (Medium)
  *   fill         :
  *     - Primary   : #2997FF (--color-content-tertiary)
  *     - Secondary : #FEFEFE (--color-content-primary)
  *     - Tertiary  : #86868B (--color-content-secondary)
  *   decoration   : NONE (Default) / UNDERLINE (Hover & Pressed)
- *   Maps to Token: Link/Small
+ *   Maps to Token: Label/Medium (Small) / Label/XMedium (Medium)
  *
  * Step 5 — Children Visibility:
  *   Text Link (TEXT)
- *   Icon (INSTANCE) — 20x20
+ *   Icon (INSTANCE) — 20x20 (Small) / 24x24 (Medium)
  *
  * Step 6 — Token Mapping:
  *   background          : transparent
  *   color (Primary)     : var(--color-content-tertiary)
  *   color (Secondary)   : var(--color-content-primary)
  *   color (Tertiary)    : var(--color-content-secondary)
- *   font properties     : var(--link-small-font-*)
+ *   font (Small)        : var(--label-medium-font-*)
+ *   font (Medium)       : var(--label-xmedium-font-*)
+ *   icon (Small)        : var(--spacing-20)
+ *   icon (Medium)       : var(--spacing-24)
  *   gap                 : var(--gap-0)
  *
  * ───────────────────────────────────────────────────────
  */
 
 /* ==========================================
-   TextLink — Base (Default State · Primary Hierarchy)
+   TextLink — Base (Default State · Primary · Small)
    ========================================== */
-.text-link {
+.text-link,
+.text-link--small {
   display: inline-flex;
   align-items: center;
   gap: var(--gap-0);
@@ -64,12 +70,12 @@
   border: none;
   cursor: pointer;
 
-  /* Typography — Link/Small */
-  font-family: var(--link-small-font-family);
-  font-size: var(--link-small-font-size);
-  font-weight: var(--link-small-font-weight);
-  line-height: var(--link-small-font-line-height);
-  letter-spacing: var(--link-small-font-space);
+  /* Typography — Label/Medium */
+  font-family: var(--label-medium-font-family);
+  font-size: var(--label-medium-font-size);
+  font-weight: var(--label-medium-font-weight);
+  line-height: var(--label-medium-font-line-height);
+  letter-spacing: var(--label-medium-font-space);
   text-decoration: none;
   transition: opacity 0.15s ease;
   
@@ -78,6 +84,18 @@
   
   /* Prevent layout stretching */
   width: max-content;
+}
+
+/* ==========================================
+   TextLink — Size Variants
+   ========================================== */
+.text-link--medium {
+  /* Typography — Label/XMedium */
+  font-family: var(--label-xmedium-font-family);
+  font-size: var(--label-xmedium-font-size);
+  font-weight: var(--label-xmedium-font-weight);
+  line-height: var(--label-xmedium-font-line-height);
+  letter-spacing: var(--label-xmedium-font-space);
 }
 
 /* ==========================================
@@ -125,6 +143,11 @@
   width: var(--spacing-20);
   height: var(--spacing-20);
   color: inherit;
+}
+
+.text-link--medium .text-link__icon {
+  width: var(--spacing-24);
+  height: var(--spacing-24);
 }
 
 

@@ -11,15 +11,15 @@
  *
  * Visual Properties:
  *   size         : 36×36px
- *   icon slot    : 20×20px (var(--spacing-20)), default placeholder #icon-pla001
+ *   icon slot    : 16×16px (var(--spacing-16)), default placeholder #icon-pla001
  *   cornerRadius : fully rounded (var(--radius-50))
  *   border       : none
  *   content color: var(--color-content-primary) (#FEFEFE)
  *
  * States:
- *   DEFAULT  : background var(--color-surface-secondary) (#212121)
- *   HOVER    : var(--color-surface-secondary) + 4% white overlay (rgba(255, 255, 255, 0.04))
- *   PRESSED  : var(--color-surface-secondary) + 8% white overlay (rgba(255, 255, 255, 0.08))
+ *   DEFAULT  : background var(--color-surface-tertiary) (#2E2E2E)
+ *   HOVER    : var(--color-surface-tertiary) + 4% white overlay (rgba(255, 255, 255, 0.04))
+ *   PRESSED  : var(--color-surface-tertiary) + 8% white overlay (rgba(255, 255, 255, 0.08))
  *   DISABLED : 50% reduced opacity from default state (opacity: 0.5), cursor: not-allowed
  * ───────────────────────────────────────────────────────
  */
@@ -37,7 +37,7 @@
   padding: 0;
   border-radius: var(--radius-50);
   border: none;
-  background-color: var(--color-surface-secondary);
+  background-color: var(--color-surface-tertiary);
   color: var(--color-content-primary);
   cursor: pointer;
   text-decoration: none;
@@ -52,7 +52,7 @@
    ========================================== */
 @media (hover: hover) {
   .icon-button:hover:not(:disabled):not(.icon-button--disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-surface-secondary);
+    background-color: var(--color-surface-tertiary);
     background-image: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04));
   }
 }
@@ -61,7 +61,7 @@
    Icon Button — Pressed / Active State (Touch & Click)
    ========================================== */
 .icon-button:active:not(:disabled):not(.icon-button--disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-surface-secondary);
+  background-color: var(--color-surface-tertiary);
   background-image: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
   transition: none; /* Instant feedback on touch/click down */
 }
@@ -72,21 +72,21 @@
 .icon-button:disabled,
 .icon-button.icon-button--disabled,
 .icon-button[aria-disabled="true"] {
-  background-color: var(--color-surface-secondary);
+  background-color: var(--color-surface-tertiary);
   background-image: none;
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 /* ==========================================
-   Icon Slot — 20×20px
+   Icon Slot — 16×16px
    ========================================== */
 .icon-button__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--spacing-20);
-  height: var(--spacing-20);
+  width: var(--spacing-16);
+  height: var(--spacing-16);
   flex-shrink: 0;
   color: inherit;
 }
