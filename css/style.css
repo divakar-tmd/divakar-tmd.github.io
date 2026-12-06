@@ -5,29 +5,25 @@
  */
 
 /* ==========================================
-   Heading/Large — 20/24 · UPPERCASE
+   Heading/XXLarge — 40/48
    ========================================== */
-.heading-large {
-  font-family: var(--heading-large-font-family);
-  font-size: var(--heading-large-font-size);
-  font-weight: var(--heading-large-font-weight);
-  line-height: var(--heading-large-font-line-height);
-  letter-spacing: var(--heading-large-font-space);
-  text-transform: uppercase;
-  /* textCase: UPPER — Figma Heading/Large */
+.heading-xxlarge {
+  font-family: var(--heading-xxlarge-font-family);
+  font-size: var(--heading-xxlarge-font-size);
+  font-weight: var(--heading-xxlarge-font-weight);
+  line-height: var(--heading-xxlarge-font-line-height);
+  letter-spacing: var(--heading-xxlarge-font-space);
 }
 
 /* ==========================================
-   Heading/VSmall — 12/16
+   Heading/XLarge — 36/44
    ========================================== */
-.heading-vsmall {
-  font-family: var(--heading-vsmall-font-family);
-  font-size: var(--heading-vsmall-font-size);
-  font-weight: var(--heading-vsmall-font-weight);
-  line-height: var(--heading-vsmall-font-line-height);
-  letter-spacing: var(--heading-vsmall-font-space);
-  text-transform: uppercase;
-  /* textCase: UPPER — Figma Heading/VSmall */
+.heading-xlarge {
+  font-family: var(--heading-xlarge-font-family);
+  font-size: var(--heading-xlarge-font-size);
+  font-weight: var(--heading-xlarge-font-weight);
+  line-height: var(--heading-xlarge-font-line-height);
+  letter-spacing: var(--heading-xlarge-font-space);
 }
 
 /* ==========================================
@@ -42,7 +38,18 @@
 }
 
 /* ==========================================
-   Label/Medium — 21/26
+   Label/XMedium — 21/26
+   ========================================== */
+.label-xmedium {
+  font-family: var(--label-xmedium-font-family);
+  font-size: var(--label-xmedium-font-size);
+  font-weight: var(--label-xmedium-font-weight);
+  line-height: var(--label-xmedium-font-line-height);
+  letter-spacing: var(--label-xmedium-font-space);
+}
+
+/* ==========================================
+   Label/Medium — 16/20
    ========================================== */
 .label-medium {
   font-family: var(--label-medium-font-family);
@@ -64,7 +71,29 @@
 }
 
 /* ==========================================
-   Paragraph/Small — 16/27
+   Paragraph/XLarge — 21/30
+   ========================================== */
+.paragraph-xlarge {
+  font-family: var(--paragraph-xlarge-font-family);
+  font-size: var(--paragraph-xlarge-font-size);
+  font-weight: var(--paragraph-xlarge-font-weight);
+  line-height: var(--paragraph-xlarge-font-line-height);
+  letter-spacing: var(--paragraph-xlarge-font-space);
+}
+
+/* ==========================================
+   Paragraph/Medium — 16/27
+   ========================================== */
+.paragraph-medium {
+  font-family: var(--paragraph-medium-font-family);
+  font-size: var(--paragraph-medium-font-size);
+  font-weight: var(--paragraph-medium-font-weight);
+  line-height: var(--paragraph-medium-font-line-height);
+  letter-spacing: var(--paragraph-medium-font-space);
+}
+
+/* ==========================================
+   Paragraph/Small — 14/24
    ========================================== */
 .paragraph-small {
   font-family: var(--paragraph-small-font-family);
@@ -75,34 +104,14 @@
 }
 
 /* ==========================================
-   Link/Small — 16/20
+   Paragraph/XSmall — 12/20
    ========================================== */
-.link-small-default,
-a.link-small {
-  font-family: var(--link-small-font-family);
-  font-size: var(--link-small-font-size);
-  font-weight: var(--link-small-font-weight);
-  line-height: var(--link-small-font-line-height);
-  letter-spacing: var(--link-small-font-space);
-  text-decoration: none;
-}
-
-/* ==========================================
-   Link/Small-hover
-   ========================================== */
-.link-small-hover {
-  font-family: var(--link-small-font-family);
-  font-size: var(--link-small-font-size);
-  font-weight: var(--link-small-font-weight);
-  line-height: var(--link-small-font-line-height);
-  letter-spacing: var(--link-small-font-space);
-  text-decoration: underline;
-}
-
-@media (hover: hover) {
-  a.link-small:hover {
-    text-decoration: underline;
-  }
+.paragraph-xsmall {
+  font-family: var(--paragraph-xsmall-font-family);
+  font-size: var(--paragraph-xsmall-font-size);
+  font-weight: var(--paragraph-xsmall-font-weight);
+  line-height: var(--paragraph-xsmall-font-line-height);
+  letter-spacing: var(--paragraph-xsmall-font-space);
 }
 
 /* ==========================================
@@ -117,21 +126,282 @@ body {
 }
 
 /* ==========================================
+   Scroll-Triggered Section Surface Transitions
+   ========================================== */
+[data-surface] {
+  background-color: var(--section-bg, var(--color-surface-secondary));
+  transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-surface] {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   Section 0 — Intro
+   ========================================== */
+.intro-section {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: clamp(140px, 20vh, 200px);
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface-primary) 12%, transparent) 25%,
+      color-mix(in srgb, var(--color-surface-primary) 38%, transparent) 50%,
+      color-mix(in srgb, var(--color-surface-primary) 72%, transparent) 75%,
+      var(--color-surface-primary) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-section.intro-section--bottom-fade::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-section::after {
+    transition: none;
+  }
+}
+
+.intro-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  padding: var(--padding-80) var(--padding-16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--gap-80);
+  box-sizing: border-box;
+}
+
+.intro-title {
+  margin: 0;
+  color: var(--color-content-primary);
+}
+
+@property --aura-x1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 15%;
+}
+
+@property --aura-y1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 25%;
+}
+
+@property --aura-x2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 85%;
+}
+
+@property --aura-y2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 75%;
+}
+
+@property --aura-r1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 65%;
+}
+
+@property --aura-r2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 70%;
+}
+
+@property --aura-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.intro-title__accent {
+  display: inline-block;
+  background:
+    radial-gradient(var(--aura-r1) var(--aura-r1) at var(--aura-x1) var(--aura-y1),
+      var(--color-gradient-rose) 0%,
+      transparent 58%),
+    radial-gradient(var(--aura-r2) var(--aura-r2) at var(--aura-x2) var(--aura-y2),
+      var(--color-gradient-violet) 0%,
+      transparent 58%),
+    conic-gradient(from var(--aura-angle) at 50% 50%,
+      var(--color-gradient-rose),
+      var(--color-gradient-violet),
+      var(--color-gradient-rose));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--color-gradient-rose) 55%, transparent));
+  animation: intro-aura-drift 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes intro-aura-drift {
+  0% {
+    --aura-x1: 10%;
+    --aura-y1: 20%;
+    --aura-x2: 90%;
+    --aura-y2: 80%;
+    --aura-r1: 75%;
+    --aura-r2: 50%;
+    --aura-angle: 0deg;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-gradient-rose) 55%, transparent)) brightness(1.05);
+  }
+
+  33% {
+    --aura-x1: 85%;
+    --aura-y1: 15%;
+    --aura-x2: 15%;
+    --aura-y2: 85%;
+    --aura-r1: 95%;
+    --aura-r2: 65%;
+    --aura-angle: 120deg;
+    filter: drop-shadow(0 0 20px color-mix(in srgb, var(--color-gradient-violet) 75%, transparent)) brightness(1.22);
+  }
+
+  66% {
+    --aura-x1: 35%;
+    --aura-y1: 90%;
+    --aura-x2: 70%;
+    --aura-y2: 10%;
+    --aura-r1: 55%;
+    --aura-r2: 95%;
+    --aura-angle: 240deg;
+    filter: drop-shadow(0 0 22px color-mix(in srgb, var(--color-gradient-rose) 80%, transparent)) brightness(1.18);
+  }
+
+  100% {
+    --aura-x1: 10%;
+    --aura-y1: 20%;
+    --aura-x2: 90%;
+    --aura-y2: 80%;
+    --aura-r1: 75%;
+    --aura-r2: 50%;
+    --aura-angle: 360deg;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-gradient-rose) 55%, transparent)) brightness(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .intro-title__accent,
+  .contact__email {
+    animation: none;
+  }
+}
+
+.intro-copy {
+  font-family: var(--label-xmedium-font-family);
+  font-size: var(--label-xmedium-font-size);
+  font-weight: var(--label-xmedium-font-weight);
+  line-height: var(--label-xmedium-font-line-height);
+  letter-spacing: var(--label-xmedium-font-space);
+  color: var(--color-content-secondary);
+  max-width: 680px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-20);
+}
+
+.intro-copy p {
+  margin: 0;
+}
+
+.intro-copy__highlight {
+  font-weight: var(--font-weight-bold);
+  background: linear-gradient(to bottom, var(--color-content-primary) 45%, var(--color-content-secondary) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--color-content-primary);
+  border-bottom: var(--stroke-2) dotted var(--color-content-secondary);
+  padding-bottom: var(--spacing-2);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (min-width: 501px) {
+  .intro-container {
+    align-items: center;
+    text-align: center;
+  }
+
+  .intro-copy {
+    font-family: var(--label-large-font-family);
+    font-size: var(--label-large-font-size);
+    font-weight: var(--label-large-font-weight);
+    line-height: var(--label-large-font-line-height);
+    letter-spacing: var(--label-large-font-space);
+    gap: var(--gap-40);
+  }
+}
+
+/* ==========================================
    Section 1 — Hero
    ========================================== */
 .hero-section {
   width: 100%;
-  background: var(--color-gradient-1-1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  height: 300vh;
+  position: relative;
+  background-color: transparent;
 }
 
-.hero-lottie {
+.hero-sticky {
+  position: sticky;
+  top: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-canvas {
+  width: 100%;
+  height: 100%;
   display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section {
+    height: 100vh;
+    height: 100svh;
+  }
 }
 
 /* ==========================================
@@ -146,7 +416,7 @@ body {
 .bio-container {
   width: 100%;
   max-width: 1280px;
-  padding: var(--padding-80) var(--padding-16);
+  padding: var(--padding-4) var(--padding-16) var(--padding-80);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -194,33 +464,88 @@ body {
 }
 
 /* ==========================================
-   Section 3 — Side Projects & Section 4 — Projects
+   Section 3 — Projects (Latest Releases & Shipped Work)
    ========================================== */
-.side-projects-section,
 .projects-section {
   width: 100%;
   display: flex;
   justify-content: center;
+  overflow-x: clip;
+  background-color: var(--color-surface-secondary);
 }
 
-.side-projects-container,
 .projects-container {
+  --projects-gutter: max(var(--padding-16), calc((100% - 1280px) / 2));
   width: 100%;
-  max-width: 1280px;
-  padding: var(--padding-40) var(--padding-16);
+  padding: var(--padding-140) 0;
   display: flex;
   flex-direction: column;
   gap: var(--gap-40);
   align-items: center;
-  /* Center the heading if desired, or flex-start */
+  box-sizing: border-box;
 }
 
-.side-projects-grid,
-.projects-grid {
+.projects-header {
   width: 100%;
+  box-sizing: border-box;
+  padding-inline: var(--projects-gutter);
   display: flex;
   flex-direction: column;
-  gap: var(--gap-80);
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--gap-20);
+}
+
+.projects-header__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-8);
+}
+
+.projects-header__eyebrow {
+  color: var(--color-content-secondary);
+  margin: 0;
+}
+
+.projects-header__title {
+  color: var(--color-content-primary);
+  margin: 0;
+}
+
+.projects-container .carousel-tile__track {
+  box-sizing: border-box;
+  padding-inline: var(--projects-gutter);
+  scroll-padding-inline: var(--projects-gutter);
+}
+
+.projects-container .carousel-tile__nav {
+  box-sizing: border-box;
+  padding-inline: var(--projects-gutter);
+}
+
+/* Tablet & Web (≥ 768px): scale project tile slot copy to Paragraph/XLarge and TextLink to Medium */
+@media (min-width: 768px) {
+  .projects-section .project-tile__text {
+    font-family: var(--paragraph-xlarge-font-family);
+    font-size: var(--paragraph-xlarge-font-size);
+    font-weight: var(--paragraph-xlarge-font-weight);
+    line-height: var(--paragraph-xlarge-font-line-height);
+    letter-spacing: var(--paragraph-xlarge-font-space);
+  }
+
+  .projects-section .project-tile__slot .text-link {
+    font-family: var(--label-xmedium-font-family);
+    font-size: var(--label-xmedium-font-size);
+    font-weight: var(--label-xmedium-font-weight);
+    line-height: var(--label-xmedium-font-line-height);
+    letter-spacing: var(--label-xmedium-font-space);
+  }
+
+  .projects-section .project-tile__slot .text-link__icon {
+    width: var(--spacing-24);
+    height: var(--spacing-24);
+  }
 }
 
 /* ==========================================
@@ -231,12 +556,13 @@ body {
   display: flex;
   justify-content: center;
   overflow-x: clip;
+  background-color: var(--color-surface-primary);
 }
 
 .lab-container {
   --lab-gutter: max(var(--padding-16), calc((100% - 1280px) / 2));
   width: 100%;
-  padding: var(--padding-40) 0 0 0;
+  padding: var(--padding-140) 0 var(--padding-24);
   display: flex;
   flex-direction: column;
   gap: var(--gap-40);
@@ -289,12 +615,53 @@ body {
 .get-in-touch-section {
   width: 100%;
   height: 100vh;
+  position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--color-surface-primary);
+  transition: background-color 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.get-in-touch-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  height: clamp(140px, 20vh, 200px);
+  background: linear-gradient(to bottom,
+      var(--color-surface-primary) 0%,
+      color-mix(in srgb, var(--color-surface-primary) 72%, transparent) 25%,
+      color-mix(in srgb, var(--color-surface-primary) 38%, transparent) 50%,
+      color-mix(in srgb, var(--color-surface-primary) 12%, transparent) 75%,
+      transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.get-in-touch-section.get-in-touch-section--top-fade::before {
+  opacity: 1;
+}
+
+.get-in-touch-section.get-in-touch-section--surface-secondary {
+  background-color: var(--color-surface-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .get-in-touch-section,
+  .get-in-touch-section::before {
+    transition: none;
+  }
 }
 
 .get-in-touch-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1280px;
   height: 100%;
@@ -307,12 +674,26 @@ body {
 }
 
 .contact {
+  width: 100%;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--gap-40);
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-32);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.contact__card .btn {
+  margin-top: var(--gap-8);
 }
 
 .contact__label {
@@ -321,23 +702,39 @@ body {
 }
 
 .contact__email {
-  /* Default to label-medium for mobile */
-  font-family: var(--label-medium-font-family);
-  font-size: var(--label-medium-font-size);
-  font-weight: var(--label-medium-font-weight);
-  line-height: var(--label-medium-font-line-height);
-  letter-spacing: var(--label-medium-font-space);
+  /* Default to label-xmedium for mobile */
+  font-family: var(--label-xmedium-font-family);
+  font-size: var(--label-xmedium-font-size);
+  font-weight: var(--label-xmedium-font-weight);
+  line-height: var(--label-xmedium-font-line-height);
+  letter-spacing: var(--label-xmedium-font-space);
 
-  background: var(--color-gradient-2-1);
+  background: linear-gradient(90deg,
+      var(--color-gradient-rose) 0%,
+      var(--color-gradient-violet) 50%,
+      var(--color-gradient-rose) 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--color-gradient-rose) 45%, transparent));
+  animation: email-gradient-wave 4s linear infinite;
   text-align: center;
   word-break: break-all;
 }
 
-  @media (min-width: 480px) {
+@keyframes email-gradient-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@media (min-width: 480px) {
   .contact__email {
     /* Scale to label-large for larger screens */
     font-family: var(--label-large-font-family);
@@ -364,12 +761,17 @@ body {
 .error-section {
   width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .error-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1280px;
   padding: var(--padding-40) var(--padding-16);
@@ -378,6 +780,7 @@ body {
   justify-content: center;
   align-items: center;
   gap: var(--gap-80);
+  box-sizing: border-box;
 }
 
 .error-image {

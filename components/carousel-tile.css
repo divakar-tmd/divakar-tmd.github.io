@@ -6,11 +6,12 @@
  * ───────────────────────────────────────────────────────
  *
  * Variants:
- *   platform : desktop, tablet, mobile (mapped with lab-tile viewport & modifiers)
+ *   platform : desktop, tablet, mobile (mapped with lab-tile & project-tile viewport & modifiers)
  *
  * Nested Components:
  *   1. Lab Tile (components/lab-tile.css) — supports any size (small, medium, or mixed)
- *   2. Icon Button (components/icon-button.css) — Left & Right navigation buttons (#icon-cus005)
+ *   2. Project Tile (components/project-tile.css) — supports any size (small, medium, large, or mixed)
+ *   3. Icon Button (components/icon-button.css) — Left & Right navigation buttons (#icon-cus005)
  *
  * Structure:
  *   1. Outer Container (.carousel-tile)
@@ -72,8 +73,32 @@
   /* Chrome / Safari / WebKit */
 }
 
-/* Direct Lab Tile children snap cleanly to the start edge */
-.carousel-tile__track>.lab-tile {
+@media (pointer: fine) {
+  .carousel-tile__track {
+    cursor: grab;
+  }
+}
+
+.carousel-tile__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.carousel-tile__track.is-dragging * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Match project-tile's 20px gutter when the track contains project tiles */
+.carousel-tile__track:has(> .project-tile) {
+  gap: var(--gap-20);
+}
+
+/* Direct tile children (.lab-tile, .project-tile, etc.) snap cleanly to the start edge */
+.carousel-tile__track > * {
   flex-shrink: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -97,9 +122,9 @@
 }
 
 /* ==========================================
-   4. Platform Mapping with Nested Lab Tile
-      (Responsive viewport is handled automatically by lab-tile.css media queries;
-       explicit modifiers below sync nested lab-tiles when pinned to a platform)
+   4. Platform Mapping with Nested Tiles
+      (Responsive viewport is handled automatically by lab-tile.css & project-tile.css media queries;
+       explicit modifiers below sync nested tiles when pinned to a platform)
    ========================================== */
 
 /* Mobile Explicit (360px – 767px equivalent) */
@@ -113,6 +138,14 @@
 .carousel-tile--mobile .lab-tile--small .lab-tile__img,
 .carousel-tile--mobile .lab-tile--medium .lab-tile__img {
   height: 316px;
+}
+
+.carousel-tile--mobile .project-tile {
+  width: clamp(260px, calc(87.5vw - 20px), 400px);
+}
+
+.carousel-tile--mobile .project-tile .project-tile__img {
+  height: 480px;
 }
 
 /* Tablet Explicit (768px – 1279px equivalent) */
@@ -134,6 +167,27 @@
   height: 416px;
 }
 
+.carousel-tile--tablet .project-tile {
+  width: calc(
+    (var(--project-tile-base-width) - var(--project-tile-gutter) * var(--project-tile-gutter-qty))
+    * var(--project-tile-multiplier)
+  );
+}
+
+.carousel-tile--tablet .project-tile.project-tile--medium {
+  width: min(
+    calc(
+      (var(--project-tile-base-width) - var(--project-tile-gutter) * var(--project-tile-gutter-qty))
+      * var(--project-tile-multiplier)
+    ),
+    830px
+  );
+}
+
+.carousel-tile--tablet .project-tile .project-tile__img {
+  height: 628px;
+}
+
 /* Desktop Explicit (≥ 1280px equivalent) */
 .carousel-tile--desktop .lab-tile,
 .carousel-tile--desktop .lab-tile--small {
@@ -151,4 +205,25 @@
 
 .carousel-tile--desktop .lab-tile--medium .lab-tile__img {
   height: 452px;
+}
+
+.carousel-tile--desktop .project-tile {
+  width: calc(
+    (var(--project-tile-base-width) - var(--project-tile-gutter) * var(--project-tile-gutter-qty))
+    * var(--project-tile-multiplier)
+  );
+}
+
+.carousel-tile--desktop .project-tile.project-tile--medium {
+  width: min(
+    calc(
+      (var(--project-tile-base-width) - var(--project-tile-gutter) * var(--project-tile-gutter-qty))
+      * var(--project-tile-multiplier)
+    ),
+    830px
+  );
+}
+
+.carousel-tile--desktop .project-tile .project-tile__img {
+  height: 680px;
 }

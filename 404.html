@@ -11,23 +11,23 @@
   <meta name="description" content="Target location lost. Return to base.">
   <meta name="author" content="Divakar TMD">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#121212">
+  <meta name="theme-color" content="#000000">
 
   <!-- Favicon & WebClip Icons -->
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/Favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/WebClip.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/misc/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/misc/web-clip.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Page Not Found - Divakar TMD">
   <meta property="og:description" content="Target location lost. Return to base.">
-  <meta property="og:image" content="https://divakar-tmd.github.io/assets/images/OpenGraph.png">
+  <meta property="og:image" content="https://divakar-tmd.github.io/assets/images/misc/open-graph.png">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Not Found - Divakar TMD">
   <meta name="twitter:description" content="Target location lost. Return to base.">
-  <meta name="twitter:image" content="https://divakar-tmd.github.io/assets/images/OpenGraph.png">
+  <meta name="twitter:image" content="https://divakar-tmd.github.io/assets/images/misc/open-graph.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,10 +36,11 @@
 
   <!-- Design Tokens & Base Styles -->
   <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=33">
 
   <!-- Components -->
   <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/kolam-dust.css?v=4">
   <link rel="stylesheet" href="components/text-content.css">
 </head>
 
@@ -55,10 +56,12 @@
   </svg>
 
   <section class="error-section">
+    <canvas class="kolam-dust kolam-dust--no-fade" data-kolam-dust data-kolam-fade="none"
+      data-kolam-dim-text="false" aria-hidden="true"></canvas>
     <div class="error-container">
       <div class="text-content text-content--center">
-        <h1 class="text-content__title label-medium">Dark Zone</h1>
-        <p class="text-content__subtitle paragraph-small">Target location lost</p>
+        <h1 class="text-content__title label-xmedium">Dark Zone</h1>
+        <p class="text-content__subtitle paragraph-medium">Target location lost</p>
       </div>
 
       <img src="assets/illustrations/error.svg" alt="404 Error" class="error-image">
@@ -76,6 +79,7 @@
   </section>
 
   <!-- Shared Site Interactions & Touch UX -->
+  <script src="js/kolam-dust.js?v=4" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 

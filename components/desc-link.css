@@ -24,14 +24,14 @@
 
 /* Base Description Text */
 .desc-link__text {
-  /* Uses .paragraph-small from style.css */
+  /* Uses .paragraph-medium from style.css */
   color: var(--color-content-secondary);
   margin: 0;
 }
 
 /* Highlighted Description Text */
 .desc-link__highlight {
-  /* Uses .paragraph-small from style.css */
+  /* Uses .paragraph-medium from style.css */
   background: var(--color-gradient-2-1);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

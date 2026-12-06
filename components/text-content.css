@@ -2,7 +2,7 @@
  * TEXT-CONTENT COMPONENT
  * Figma node: 30-3753
  * Layout: Vertical, Gap 8px
- * Children: Title (Label-m), Subtitle (Paragraph-s), TextLink (Instance)
+ * Children: Title (Label-m), Subtitle (Paragraph-m), TextLink (Instance)
  */
 
 .text-content {
@@ -14,14 +14,14 @@
 
 /* Title text */
 .text-content__title {
-  /* Uses .label-medium from style.css */
+  /* Uses .label-xmedium from style.css */
   color: var(--color-content-primary);
   margin: 0;
 }
 
 /* Subtitle/Paragraph text */
 .text-content__subtitle {
-  /* Uses .paragraph-small from style.css */
+  /* Uses .paragraph-medium from style.css */
   color: var(--color-content-secondary);
   margin: 0;
 }
